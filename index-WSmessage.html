@@ -1,0 +1,33 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Socket Thing1</title>
+</head>
+<body>
+    client1
+    <button onclick="sendMsg()">Send Msg</button>
+</body>
+<script>
+    //create websocket connection
+    const socket = new WebSocket('WS://localhost:5000');
+
+    //connection opened
+    socket.addEventListener('open', function (event) {
+        console.log('connected to the WS Server!')
+    })
+    //connection closed
+    socket.addEventListener('close', function (event) {
+        console.log('Disconnected from the WS Server!')
+    })
+    //listen for messages
+    socket.addEventListener('message', function (event) {
+        console.log('Message from server ', event.data);
+    })
+    //Send amsg to the websocket
+    const sendMsg = () => {
+        socket.send('Hello from Client1!');
+    }
+</script>
+</html>
